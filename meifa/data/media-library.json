@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "uncategorized",
+      "name": "未分类",
+      "sort": -1,
+      "parentId": null,
+      "visible": true
+    }
+  ],
+  "assets": {
+    "1774755937658-mi7xs7t6.jpg": {
+      "categoryId": "uncategorized",
+      "title": "",
+      "sort": 0
+    },
+    "1774755953495-653o1tt7.webp": {
+      "categoryId": "uncategorized",
+      "title": "",
+      "sort": 0
+    },
+    "1774756301544-csdsr9lg.jpg": {
+      "categoryId": "uncategorized",
+      "title": "",
+      "sort": 0
+    },
+    "1774757807852-spaji3ij.webp": {
+      "categoryId": "uncategorized",
+      "title": "",
+      "sort": 0
+    },
+    "1774757817214-dbowowtv.webp": {
+      "categoryId": "uncategorized",
+      "title": "",
+      "sort": 0
+    },
+    "1774757847636-uju0x1cu.webp": {
+      "categoryId": "uncategorized",
+      "title": "",
+      "sort": 0
+    }
+  }
+}

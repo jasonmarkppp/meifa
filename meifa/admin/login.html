@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>后台登录 - Meifa Show</title>
+    <script
+      src="../vendor/tailwind.cdn.js"
+      onerror="(function(){var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';document.head.appendChild(s);})()"
+    ></script>
+  </head>
+  <body class="min-h-screen bg-slate-900 text-slate-100 flex items-center justify-center p-6">
+    <div class="w-full max-w-sm rounded-2xl bg-slate-800 border border-slate-700 p-8 shadow-xl">
+      <h1 class="text-lg font-semibold text-white">内容管理登录</h1>
+      <form id="login-form" class="mt-6 space-y-4">
+        <div>
+          <label for="pwd" class="block text-xs font-medium text-slate-300 mb-1">密码</label>
+          <input
+            id="pwd"
+            type="password"
+            autocomplete="current-password"
+            class="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500"
+            placeholder="输入后台密码"
+          />
+        </div>
+        <p id="login-err" class="text-xs text-red-400 hidden"></p>
+        <button
+          type="submit"
+          id="btn-login"
+          class="w-full rounded-lg bg-teal-600 py-2.5 text-sm font-medium text-white hover:bg-teal-500 active:scale-[0.99]"
+        >
+          登录
+        </button>
+      </form>
+      <a href="/index.html" class="mt-6 block text-center text-xs text-teal-400 hover:text-teal-300">返回前台首页</a>
+    </div>
+    <script>
+      document.getElementById("login-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var pwd = document.getElementById("pwd").value;
+        var err = document.getElementById("login-err");
+        var btn = document.getElementById("btn-login");
+        err.classList.add("hidden");
+        btn.disabled = true;
+        btn.textContent = "登录中…";
+        fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: pwd }),
+        })
+          .then(function (r) {
+            return r.json().then(function (j) {
+              if (!r.ok) throw new Error(j.error || "登录失败");
+              return j;
+            });
+          })
+          .then(function (j) {
+            try {
+              sessionStorage.setItem("meifa_admin_token", j.token);
+            } catch (x) {}
+            location.href = "index.html";
+          })
+          .catch(function (x) {
+            err.textContent = x.message || "登录失败";
+            err.classList.remove("hidden");
+            btn.disabled = false;
+            btn.textContent = "登录";
+          });
+      });
+    </script>
+  </body>
+</html>

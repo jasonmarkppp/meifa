@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>访问验证</title>
+    <script
+      src="vendor/tailwind.cdn.js"
+      onerror="(function(){var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';document.head.appendChild(s);})()"
+    ></script>
+  </head>
+  <body class="min-h-dvh bg-gradient-to-b from-slate-900 to-slate-800 text-white antialiased flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl border border-white/10 bg-white/5 p-6 shadow-xl backdrop-blur">
+      <h1 class="text-lg font-semibold text-center">访问验证</h1>
+      <p class="mt-2 text-center text-sm text-white/70">请输入密码后继续浏览站点</p>
+      
+      <form id="gate-form" class="mt-6 space-y-4">
+        <div>
+          <label for="gate-pwd" class="sr-only">密码</label>
+          <input
+            id="gate-pwd"
+            type="password"
+            autocomplete="current-password"
+            class="w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none focus:ring-2 focus:ring-emerald-500/60"
+            placeholder="密码"
+            required
+          />
+        </div>
+        <p id="gate-err" class="text-sm text-red-300 hidden"></p>
+        <button
+          type="submit"
+          class="w-full rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white shadow hover:bg-emerald-500 active:scale-[0.99] transition"
+        >
+          进入站点
+        </button>
+      </form>
+    </div>
+    <script src="js/site-gate.js"></script>
+    <script>
+      (function () {
+        var form = document.getElementById("gate-form");
+        var input = document.getElementById("gate-pwd");
+        var err = document.getElementById("gate-err");
+        var params = new URLSearchParams(location.search);
+        var next = params.get("next") || "/index.html";
+        var GATE_KEY = "meifa_front_gate_v";
+
+        function resolveNextUrl(raw) {
+          var url = raw || "/index.html";
+          try {
+            if (/^https?:\/\//i.test(url)) return url;
+            if (url.charAt(0) === "/") return location.origin + url;
+            return new URL(url, location.origin).href;
+          } catch (e2) {
+            return location.origin + "/index.html";
+          }
+        }
+
+        /* 若服务器未开启前台密码，无需拦在验证页，直接回目标页 */
+        fetch("/api/site-gate", { cache: "no-store", credentials: "same-origin" })
+          .then(function (r) {
+            var ct = (r.headers.get("content-type") || "").toLowerCase();
+            if (!r.ok || ct.indexOf("application/json") === -1) return null;
+            return r.json();
+          })
+          .then(function (d) {
+            if (d && !d.enabled) {
+              location.replace(resolveNextUrl(next));
+            }
+          })
+          .catch(function () {});
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          err.classList.add("hidden");
+          var pwd = (input.value || "").trim();
+          fetch("/api/site-gate/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ password: pwd }),
+            credentials: "same-origin",
+          })
+            .then(function (r) {
+              return r.json().then(function (j) {
+                return { ok: r.ok, status: r.status, j: j };
+              });
+            })
+            .then(function (x) {
+              if (!x.ok) {
+                err.textContent = (x.j && x.j.error) || "验证失败";
+                err.classList.remove("hidden");
+                return;
+              }
+              var ver = x.j.version != null ? String(x.j.version) : "0";
+              try {
+                sessionStorage.setItem(GATE_KEY, ver);
+                localStorage.removeItem(GATE_KEY);
+              } catch (e) {}
+              location.replace(resolveNextUrl(next));
+            })
+            .catch(function () {
+              err.textContent = "网络错误，请重试";
+              err.classList.remove("hidden");
+            });
+        });
+        input.focus();
+      })();
+    </script>
+  </body>
+</html>

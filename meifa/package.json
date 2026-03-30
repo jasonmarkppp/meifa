@@ -1,0 +1,23 @@
+{
+  "name": "meifa-show-cms",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static showcase site with JSON CMS API",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "pm2:start": "pm2 start ecosystem.config.cjs",
+    "pm2:restart": "pm2 restart meifa-show",
+    "vendor": "node scripts/copy-vendor.cjs",
+    "postinstall": "node scripts/copy-vendor.cjs",
+    "install-safe": "npm install --ignore-scripts && npm run vendor"
+  },
+  "dependencies": {
+    "alpinejs": "^3.14.3",
+    "express": "^4.21.2",
+    "jquery": "^3.7.1",
+    "multer": "^1.4.5-lts.1",
+    "summernote": "0.8.20",
+    "swiper": "^11.1.14"
+  }
+}

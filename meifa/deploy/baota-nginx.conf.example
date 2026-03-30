@@ -1,0 +1,35 @@
+# 宝塔：网站 → 设置 → 配置文件，把「整站」或 location / 改成由 Node 处理时参考本示例。
+# 前提：PM2 已启动 meifa-show，监听 127.0.0.1:3840（与 ecosystem.config.cjs 中 PORT 一致）
+#
+# 若宝塔已生成 listen / server_name / ssl 等，请只替换 server { } 内的 location 段，
+# 或把下列 proxy 相关指令合并进现有「反向代理」配置。
+#
+# 大视频上传：Nginx 默认 client_max_body_size 仅 1m，会先拦截。请在同一 server { } 内增加一行（与 Node 上限、磁盘空间一致）：
+#   client_max_body_size 500m;
+
+location / {
+    proxy_pass http://127.0.0.1:3840;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_connect_timeout 60s;
+    proxy_send_timeout 60s;
+    proxy_read_timeout 60s;
+}
+
+# API 与后台 JSON 勿被代理缓存（与 server.js 响应头配合）
+location ^~ /api/ {
+    proxy_pass http://127.0.0.1:3840;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_no_cache 1;
+    proxy_cache_bypass 1;
+    add_header Cache-Control "no-store" always;
+}

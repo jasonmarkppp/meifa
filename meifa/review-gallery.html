@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>客人好评图册</title>
+    <script
+      src="vendor/tailwind.cdn.js"
+      onerror="(function(){var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';document.head.appendChild(s);})()"
+    ></script>
+    <script src="js/city-store.js"></script>
+    <script>
+      document.addEventListener("alpine:init", function () {
+        Alpine.data("meifaReviewGallery", function () {
+          return {
+            drawerOpen: false,
+            cities: [],
+            currentCityId: "",
+            designerId: "1",
+            async init() {
+              var params = new URLSearchParams(location.search);
+              this.designerId = params.get("id") || "1";
+              var qc = (params.get("city") || "").trim();
+              try {
+                var r = await fetch("/api/cities", { cache: "no-store" });
+                var d = await r.json();
+                this.cities = d.cities || [];
+                var cid = MeifaCity.resolveCityId(qc, d);
+                MeifaCity.setCityId(cid);
+                this.currentCityId = cid;
+                if (window.MeifaCity && MeifaCity.stripCityFromUrl) MeifaCity.stripCityFromUrl();
+                this.patchLinks();
+                if (window.MeifaSite && MeifaSite.reloadReviewGalleryPage) await MeifaSite.reloadReviewGalleryPage();
+              } catch (e) {}
+            },
+            patchLinks() {
+              var id = this.designerId;
+              var back = document.getElementById("rg-back");
+              if (back) {
+                back.setAttribute(
+                  "href",
+                  MeifaCity.withCityQuery("designer-detail.html?id=" + encodeURIComponent(id))
+                );
+              }
+              var dh = document.getElementById("rg-drawer-home");
+              if (dh) dh.setAttribute("href", MeifaCity.withCityQuery("index.html"));
+            },
+            selectCity(cityId) {
+              this.currentCityId = cityId;
+              MeifaCity.setCityId(cityId);
+              this.drawerOpen = false;
+              var u = new URLSearchParams(location.search);
+              u.set("id", this.designerId);
+              u.delete("city");
+              var qs = u.toString();
+              history.replaceState(null, "", "?" + qs);
+              this.patchLinks();
+              if (window.MeifaSite && MeifaSite.reloadReviewGalleryPage) MeifaSite.reloadReviewGalleryPage();
+            },
+          };
+        });
+      });
+    </script>
+    <script
+      defer
+      src="vendor/alpine.min.js"
+      onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js'"
+    ></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              page: "#f3f4f6",
+              card: "#ffffff",
+              brand: "#111827",
+              muted: "#6b7280",
+              rose: { brand: "#E60039" },
+            },
+            boxShadow: {
+              soft: "0 6px 24px rgba(17, 24, 39, 0.08)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      [x-cloak] {
+        display: none !important;
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-page text-brand antialiased"
+    data-meifa-refresh="review-gallery"
+    x-data="meifaReviewGallery"
+    x-init="init()"
+    x-cloak
+  >
+    <div class="min-h-screen max-w-[640px] mx-auto bg-[#f5f5f5] shadow-soft flex flex-col">
+      <header class="sticky top-0 z-20 bg-white border-b border-gray-100/80">
+        <div class="h-12 px-3 flex items-center gap-2">
+          <button
+            type="button"
+            aria-label="打开城市切换菜单"
+            class="w-10 h-10 shrink-0 rounded-full flex items-center justify-center text-gray-800 hover:bg-gray-100 active:scale-95 transition"
+            @click="drawerOpen = true"
+          >
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+          <a id="rg-back" href="designer-detail.html?id=1" class="text-[15px] font-bold text-rose-brand tracking-tight hover:opacity-90">返回</a>
+        </div>
+      </header>
+
+      <div
+        class="fixed inset-0 z-40"
+        x-show="drawerOpen"
+        x-transition.opacity.duration.200ms
+        @keydown.escape.window="drawerOpen = false"
+      >
+        <div class="absolute inset-0 bg-black/50" @click="drawerOpen = false"></div>
+        <aside
+          class="absolute left-0 top-0 flex h-full min-h-0 w-[78%] max-w-[300px] flex-col shadow-2xl bg-gradient-to-b from-pink-100 via-purple-100 to-indigo-200"
+          x-show="drawerOpen"
+          x-transition:enter="transition transform ease-out duration-200"
+          x-transition:enter-start="-translate-x-full"
+          x-transition:enter-end="translate-x-0"
+          x-transition:leave="transition transform ease-in duration-200"
+          x-transition:leave-start="translate-x-0"
+          x-transition:leave-end="-translate-x-full"
+          @click.stop
+        >
+          <div class="flex h-12 shrink-0 items-center justify-between border-b border-white/40 px-3">
+            <span class="text-sm font-semibold text-gray-900">切换城市</span>
+            <button
+              type="button"
+              class="w-10 h-10 rounded-full hover:bg-white/40 flex items-center justify-center"
+              aria-label="关闭"
+              @click="drawerOpen = false"
+            >
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" d="M6 6l12 12M18 6l-12 12" />
+              </svg>
+            </button>
+          </div>
+          <nav
+            class="min-h-0 flex-1 overflow-y-auto overscroll-y-contain py-2 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))]"
+          >
+            <a
+              id="rg-drawer-home"
+              href="index.html"
+              class="flex items-center gap-3 px-4 py-3.5 border-b border-white/30 text-rose-brand font-medium"
+              @click="drawerOpen = false"
+            >
+              <span class="text-lg">⌂</span>
+              <span>首页</span>
+            </a>
+            <template x-for="c in cities" :key="c.id">
+              <button
+                type="button"
+                class="flex w-full items-center gap-3 border-b border-white/30 bg-transparent px-4 py-3.5 text-left text-gray-800 active:bg-white/25"
+                :class="{ 'text-rose-brand font-medium': c.id === currentCityId }"
+                @click="selectCity(c.id)"
+              >
+                <span class="text-lg opacity-70" x-text="c.id === currentCityId ? '●' : '▸'"></span>
+                <span x-text="c.name"></span>
+              </button>
+            </template>
+            <div
+              class="pointer-events-none flex w-full items-center gap-3 border-b border-white/30 px-4 py-3.5 text-left text-gray-500 select-none"
+              aria-label="其他城市，不可选择"
+            >
+              <span class="text-lg opacity-70" aria-hidden="true">·</span>
+              <span>其他城市</span>
+            </div>
+          </nav>
+        </aside>
+      </div>
+
+      <main class="flex-1 px-3 py-4 space-y-5">
+        <section class="rounded-2xl bg-white border border-gray-100/80 p-4 shadow-sm" aria-label="客人好评图册">
+          <h1 id="review-gallery-page-title" class="text-lg font-bold text-gray-900 leading-snug">客人好评</h1>
+          <p id="review-gallery-page-sub" class="mt-1 text-xs text-gray-500 hidden"></p>
+          <div id="review-gallery-page-root" class="mt-4 grid grid-cols-2 gap-3"></div>
+          <p id="review-gallery-page-empty" class="mt-4 text-sm text-gray-500 text-center py-8 hidden">暂无图册内容</p>
+        </section>
+
+        <footer data-meifa-footer class="px-1 pb-8 text-center text-[11px] text-gray-500 leading-relaxed">
+          <p data-footer-line="line1">©2019 版权所有</p>
+          <p data-footer-line="line2" class="mt-1">电脑版 | 技术支持：乔拓云智能建站</p>
+          <p data-footer-line="line3" class="mt-1">闽ICP备2022002968号-2</p>
+        </footer>
+      </main>
+    </div>
+
+    <div id="lightbox" class="fixed inset-0 z-[90] hidden" role="dialog" aria-modal="true" aria-label="图片预览">
+      <div class="absolute inset-0 bg-black/80" id="lightboxBackdrop"></div>
+      <div class="absolute inset-0 flex flex-col">
+        <div class="h-14 px-3 flex items-center justify-end">
+          <button
+            type="button"
+            id="lightboxClose"
+            class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/15 flex items-center justify-center"
+            aria-label="关闭"
+          >
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" d="M6 6l12 12M18 6l-12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="flex-1 px-3 pb-6 min-h-0">
+          <div class="w-full h-full rounded-2xl overflow-hidden bg-black flex items-center justify-center">
+            <img id="lightboxImg" alt="预览" class="max-w-full max-h-full object-contain" src="" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var lightbox = document.getElementById("lightbox");
+        var lightboxImg = document.getElementById("lightboxImg");
+        var lightboxClose = document.getElementById("lightboxClose");
+        var lightboxBackdrop = document.getElementById("lightboxBackdrop");
+        if (!lightbox || !lightboxImg) return;
+
+        function openLightbox(src) {
+          lightboxImg.src = src || "";
+          lightbox.classList.remove("hidden");
+          document.body.classList.add("overflow-hidden");
+        }
+        function closeLightbox() {
+          lightbox.classList.add("hidden");
+          lightboxImg.src = "";
+          document.body.classList.remove("overflow-hidden");
+        }
+        lightboxClose.addEventListener("click", closeLightbox);
+        lightboxBackdrop.addEventListener("click", closeLightbox);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !lightbox.classList.contains("hidden")) closeLightbox();
+        });
+
+        var root = document.getElementById("review-gallery-page-root");
+        if (root) {
+          root.addEventListener("click", function (e) {
+            var btn = e.target.closest("[data-lightbox-src]");
+            if (!btn) return;
+            e.preventDefault();
+            var src = (btn.getAttribute("data-lightbox-src") || "").trim();
+            if (src) openLightbox(src);
+          });
+        }
+      })();
+    </script>
+    <script src="js/apply-site.js"></script>
+    <script src="js/visit-track.js"></script>
+  </body>
+</html>

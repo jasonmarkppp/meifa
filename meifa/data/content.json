@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "home": {
+    "banners": [
+      {
+        "src": "https://placehold.co/800x500/1f2937/f87171?text=Banner+1",
+        "alt": "轮播 1"
+      },
+      {
+        "src": "https://placehold.co/800x500/111827/94a3b8?text=Banner+2",
+        "alt": "轮播 2"
+      },
+      {
+        "src": "https://placehold.co/800x500/374151/fca5a5?text=Banner+3",
+        "alt": "轮播 3"
+      }
+    ],
+    "recommend": {
+      "cover": "https://placehold.co/800x500/e2e8f0/64748b?text=%E6%9C%AC%E6%9C%9F%E6%8E%A8%E8%8D%90",
+      "videoSrc": ""
+    },
+    "designers": [
+      {
+        "id": "1",
+        "name": "设计师一",
+        "intro": "简介占位文字，可替换为 CMS 内容。",
+        "image": "https://placehold.co/400x500/f3f4f6/9ca3af?text=Designer+1"
+      },
+      {
+        "id": "2",
+        "name": "设计师二",
+        "intro": "简介占位文字，支持多行展示。",
+        "image": "https://placehold.co/400x500/e5e7eb/6b7280?text=Designer+2"
+      },
+      {
+        "id": "3",
+        "name": "设计师三",
+        "intro": "简介占位。",
+        "image": "https://placehold.co/400x500/d1d5db/4b5563?text=Designer+3"
+      },
+      {
+        "id": "4",
+        "name": "设计师四",
+        "intro": "简介占位。",
+        "image": "https://placehold.co/400x500/f9fafb/374151?text=Designer+4"
+      },
+      {
+        "id": "5",
+        "name": "设计师五",
+        "intro": "列表滚动演示 · 可对接后台扩展人数。",
+        "image": "https://placehold.co/400x500/ececf0/52525b?text=5"
+      },
+      {
+        "id": "6",
+        "name": "设计师六",
+        "intro": "列表滚动演示。",
+        "image": "https://placehold.co/400x500/f1f5f9/475569?text=6"
+      },
+      {
+        "id": "7",
+        "name": "设计师七",
+        "intro": "列表滚动演示。",
+        "image": "https://placehold.co/400x500/fef3c7/b45309?text=7"
+      },
+      {
+        "id": "8",
+        "name": "设计师八",
+        "intro": "列表滚动演示。",
+        "image": "https://placehold.co/400x500/dcfce7/166534?text=8"
+      }
+    ],
+    "studio": {
+      "image": "https://placehold.co/800x500/dbeafe/1e40af?text=%E5%B7%A5%E4%BD%9C%E5%AE%A4%E7%8E%AF%E5%A2%83",
+      "caption": "工作室环境"
+    },
+    "footer": {
+      "line1": "©2019 版权所有",
+      "line2": "电脑版 | 技术支持：乔拓云智能建站",
+      "line3": "闽ICP备2022002968号-2"
+    }
+  },
+  "designerDetails": {
+    "1": {
+      "introHtml": "<p>此处为设计师简介、履历或服务说明。</p><p><small>当前设计师编号：1</small></p>",
+      "magazine": [
+        {
+          "thumb": "https://placehold.co/400x533/fbcfe8/9d174d?text=SHINBIYO",
+          "full": "https://placehold.co/800x1200/fbcfe8/9d174d?text=SHINBIYO",
+          "caption": "SHINBIYO"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/1f2937/e5e7eb?text=HAIR+FASHION",
+          "full": "https://placehold.co/800x1200/1f2937/f9fafb?text=HAIR+FASHION",
+          "caption": "HAIR FASHION"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/fee2e2/b91c1c?text=Cover+3",
+          "full": "https://placehold.co/800x1200/fee2e2/b91c1c?text=Magazine+3",
+          "caption": "封面标题"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/e0e7ff/3730a3?text=Cover+4",
+          "full": "https://placehold.co/800x1200/e0e7ff/3730a3?text=Magazine+4",
+          "caption": "封面标题"
+        }
+      ],
+      "videoCover": "https://placehold.co/800x500/e2e8f0/64748b?text=%E5%9C%A8%E7%BA%BF%E8%A7%86%E9%A2%91",
+      "videoSrc": ""
+    },
+    "2": {
+      "introHtml": "<p>设计师 2 介绍正文。</p>",
+      "magazine": [
+        {
+          "thumb": "https://placehold.co/400x533/fbcfe8/9d174d?text=A",
+          "full": "https://placehold.co/800x1200/fbcfe8/9d174d?text=A",
+          "caption": "封面 A"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/1f2937/e5e7eb?text=B",
+          "full": "https://placehold.co/800x1200/1f2937/f9fafb?text=B",
+          "caption": "封面 B"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/fee2e2/b91c1c?text=C",
+          "full": "https://placehold.co/800x1200/fee2e2/b91c1c?text=C",
+          "caption": "封面 C"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/e0e7ff/3730a3?text=D",
+          "full": "https://placehold.co/800x1200/e0e7ff/3730a3?text=D",
+          "caption": "封面 D"
+        }
+      ],
+      "videoCover": "https://placehold.co/800x500/e2e8f0/64748b?text=Video",
+      "videoSrc": ""
+    },
+    "3": {
+      "introHtml": "<p>设计师 3 介绍正文。</p>",
+      "magazine": [
+        {
+          "thumb": "https://placehold.co/400x533/fbcfe8/9d174d?text=A",
+          "full": "https://placehold.co/800x1200/fbcfe8/9d174d?text=A",
+          "caption": "封面 A"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/1f2937/e5e7eb?text=B",
+          "full": "https://placehold.co/800x1200/1f2937/f9fafb?text=B",
+          "caption": "封面 B"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/fee2e2/b91c1c?text=C",
+          "full": "https://placehold.co/800x1200/fee2e2/b91c1c?text=C",
+          "caption": "封面 C"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/e0e7ff/3730a3?text=D",
+          "full": "https://placehold.co/800x1200/e0e7ff/3730a3?text=D",
+          "caption": "封面 D"
+        }
+      ],
+      "videoCover": "https://placehold.co/800x500/e2e8f0/64748b?text=Video",
+      "videoSrc": ""
+    },
+    "4": {
+      "introHtml": "<p>设计师 4 介绍正文。</p>",
+      "magazine": [
+        {
+          "thumb": "https://placehold.co/400x533/fbcfe8/9d174d?text=A",
+          "full": "https://placehold.co/800x1200/fbcfe8/9d174d?text=A",
+          "caption": "封面 A"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/1f2937/e5e7eb?text=B",
+          "full": "https://placehold.co/800x1200/1f2937/f9fafb?text=B",
+          "caption": "封面 B"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/fee2e2/b91c1c?text=C",
+          "full": "https://placehold.co/800x1200/fee2e2/b91c1c?text=C",
+          "caption": "封面 C"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/e0e7ff/3730a3?text=D",
+          "full": "https://placehold.co/800x1200/e0e7ff/3730a3?text=D",
+          "caption": "封面 D"
+        }
+      ],
+      "videoCover": "https://placehold.co/800x500/e2e8f0/64748b?text=Video",
+      "videoSrc": ""
+    },
+    "5": {
+      "introHtml": "<p>设计师 5 介绍正文。</p>",
+      "magazine": [
+        {
+          "thumb": "https://placehold.co/400x533/fbcfe8/9d174d?text=A",
+          "full": "https://placehold.co/800x1200/fbcfe8/9d174d?text=A",
+          "caption": "封面 A"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/1f2937/e5e7eb?text=B",
+          "full": "https://placehold.co/800x1200/1f2937/f9fafb?text=B",
+          "caption": "封面 B"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/fee2e2/b91c1c?text=C",
+          "full": "https://placehold.co/800x1200/fee2e2/b91c1c?text=C",
+          "caption": "封面 C"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/e0e7ff/3730a3?text=D",
+          "full": "https://placehold.co/800x1200/e0e7ff/3730a3?text=D",
+          "caption": "封面 D"
+        }
+      ],
+      "videoCover": "https://placehold.co/800x500/e2e8f0/64748b?text=Video",
+      "videoSrc": ""
+    },
+    "6": {
+      "introHtml": "<p>设计师 6 介绍正文。</p>",
+      "magazine": [
+        {
+          "thumb": "https://placehold.co/400x533/fbcfe8/9d174d?text=A",
+          "full": "https://placehold.co/800x1200/fbcfe8/9d174d?text=A",
+          "caption": "封面 A"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/1f2937/e5e7eb?text=B",
+          "full": "https://placehold.co/800x1200/1f2937/f9fafb?text=B",
+          "caption": "封面 B"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/fee2e2/b91c1c?text=C",
+          "full": "https://placehold.co/800x1200/fee2e2/b91c1c?text=C",
+          "caption": "封面 C"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/e0e7ff/3730a3?text=D",
+          "full": "https://placehold.co/800x1200/e0e7ff/3730a3?text=D",
+          "caption": "封面 D"
+        }
+      ],
+      "videoCover": "https://placehold.co/800x500/e2e8f0/64748b?text=Video",
+      "videoSrc": ""
+    },
+    "7": {
+      "introHtml": "<p>设计师 7 介绍正文。</p>",
+      "magazine": [
+        {
+          "thumb": "https://placehold.co/400x533/fbcfe8/9d174d?text=A",
+          "full": "https://placehold.co/800x1200/fbcfe8/9d174d?text=A",
+          "caption": "封面 A"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/1f2937/e5e7eb?text=B",
+          "full": "https://placehold.co/800x1200/1f2937/f9fafb?text=B",
+          "caption": "封面 B"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/fee2e2/b91c1c?text=C",
+          "full": "https://placehold.co/800x1200/fee2e2/b91c1c?text=C",
+          "caption": "封面 C"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/e0e7ff/3730a3?text=D",
+          "full": "https://placehold.co/800x1200/e0e7ff/3730a3?text=D",
+          "caption": "封面 D"
+        }
+      ],
+      "videoCover": "https://placehold.co/800x500/e2e8f0/64748b?text=Video",
+      "videoSrc": ""
+    },
+    "8": {
+      "introHtml": "<p>设计师 8 介绍正文。</p>",
+      "magazine": [
+        {
+          "thumb": "https://placehold.co/400x533/fbcfe8/9d174d?text=A",
+          "full": "https://placehold.co/800x1200/fbcfe8/9d174d?text=A",
+          "caption": "封面 A"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/1f2937/e5e7eb?text=B",
+          "full": "https://placehold.co/800x1200/1f2937/f9fafb?text=B",
+          "caption": "封面 B"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/fee2e2/b91c1c?text=C",
+          "full": "https://placehold.co/800x1200/fee2e2/b91c1c?text=C",
+          "caption": "封面 C"
+        },
+        {
+          "thumb": "https://placehold.co/400x533/e0e7ff/3730a3?text=D",
+          "full": "https://placehold.co/800x1200/e0e7ff/3730a3?text=D",
+          "caption": "封面 D"
+        }
+      ],
+      "videoCover": "https://placehold.co/800x500/e2e8f0/64748b?text=Video",
+      "videoSrc": ""
+    }
+  },
+  "pages": {
+    "projectIntro": {
+      "bodyHtml": "<p class=\"text-muted text-xs\">以下内容为后台编辑，支持图文与视频。</p><p>本项目说明用于介绍活动背景、参与方式、注意事项等。</p><p>第二段示例：您可在此补充服务流程、时间安排、费用说明等信息。</p>"
+    },
+    "contactRecovery": {
+      "bodyHtml": "<p class=\"text-muted text-xs\">以下内容为后台编辑。</p><p>若您与亲友失联，可在此留下寻人说明、最后出现地点、联系方式等信息。</p><p>建议同时向当地公安机关求助，并注意保护个人隐私。</p>"
+    }
+  }
+}
